@@ -1,0 +1,221 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aggiungi una stampante",
+        "description": "Va bene qualsiasi sensore con un'unità di lunghezza (mm, cm, m).",
+        "data": {
+          "length_sensor": "Sensore della lunghezza usata"
+        },
+        "data_description": {
+          "length_sensor": "Il sensore della stampante che indica quanto filamento è stato usato."
+        }
+      },
+      "printer": {
+        "title": "Stampante",
+        "data": {
+          "name": "Nome",
+          "counter_type": "Tipo di contatore",
+          "status_sensor": "Sensore di stato della stampa (opzionale)"
+        },
+        "data_description": {
+          "counter_type": "Il sensore torna a zero a ogni stampa o continua a sommare?",
+          "status_sensor": "Serve a sapere quando una stampa finisce."
+        }
+      }
+    },
+    "error": {
+      "not_a_length": "Questa entità non ha un'unità di lunghezza. Se la stampante è spenta, accendila e riprova."
+    },
+    "abort": {
+      "already_configured": "Questo sensore è già tracciato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stampante",
+        "data": {
+          "length_sensor": "Sensore della lunghezza usata",
+          "counter_type": "Tipo di contatore",
+          "status_sensor": "Sensore di stato della stampa (opzionale)"
+        },
+        "data_description": {
+          "length_sensor": "Il sensore della stampante che indica quanto filamento è stato usato.",
+          "counter_type": "Il sensore torna a zero a ogni stampa o continua a sommare?",
+          "status_sensor": "Serve a sapere quando una stampa finisce."
+        }
+      }
+    },
+    "error": {
+      "not_a_length": "Questa entità non ha un'unità di lunghezza. Se la stampante è spenta, accendila e riprova."
+    },
+    "abort": {
+      "already_configured": "Questo sensore è già tracciato."
+    }
+  },
+  "config_subentries": {
+    "spool": {
+      "initiate_flow": {
+        "user": "Aggiungi bobina",
+        "reconfigure": "Modifica bobina"
+      },
+      "entry_type": "Bobina",
+      "step": {
+        "user": {
+          "title": "Aggiungi bobina",
+          "data": {
+            "name": "Nome",
+            "material": "Materiale",
+            "color": "Colore",
+            "amount": "Quantità da piena",
+            "amount_unit": "Unità della quantità",
+            "remaining": "Quantità rimasta ora",
+            "threshold": "Soglia di filamento in esaurimento",
+            "threshold_unit": "Unità della soglia",
+            "diameter": "Diametro",
+            "density": "Densità"
+          },
+          "data_description": {
+            "amount": "Solo il filamento, senza il peso della bobina vuota.",
+            "remaining": "Solo per una bobina già iniziata, nella stessa unità di sopra. Lascia vuoto se è nuova.",
+            "density": "Lascia vuoto per usare il valore tipico del materiale."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifica bobina",
+          "description": "Il filamento usato finora viene mantenuto.",
+          "data": {
+            "name": "Nome",
+            "material": "Materiale",
+            "color": "Colore",
+            "amount": "Quantità da piena",
+            "amount_unit": "Unità della quantità",
+            "threshold": "Soglia di filamento in esaurimento",
+            "threshold_unit": "Unità della soglia",
+            "diameter": "Diametro",
+            "density": "Densità"
+          },
+          "data_description": {
+            "amount": "Solo il filamento, senza il peso della bobina vuota.",
+            "density": "Lascia vuoto per usare il valore tipico del materiale."
+          }
+        }
+      },
+      "error": {
+        "name_not_available": "Nome vuoto o già usato da un'altra bobina.",
+        "must_be_positive": "Deve essere maggiore di zero.",
+        "more_than_full": "Non può superare la quantità da piena."
+      },
+      "abort": {
+        "reconfigure_successful": "Bobina aggiornata."
+      }
+    }
+  },
+  "selector": {
+    "counter_type": {
+      "options": {
+        "per_print": "Per stampa (torna a zero)",
+        "cumulative": "Cumulativo (cresce sempre)"
+      }
+    },
+    "material": {
+      "options": {
+        "pla": "PLA",
+        "petg": "PETG",
+        "abs": "ABS",
+        "asa": "ASA",
+        "tpu": "TPU",
+        "other": "Altro"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "low_filament": {
+        "name": "Filamento in esaurimento"
+      }
+    },
+    "button": {
+      "new_spool": {
+        "name": "Bobina nuova"
+      }
+    },
+    "number": {
+      "set_remaining": {
+        "name": "Correggi peso rimanente"
+      }
+    },
+    "select": {
+      "loaded_spool": {
+        "name": "Bobina caricata",
+        "state": {
+          "none": "Nessuna"
+        }
+      }
+    },
+    "sensor": {
+      "last_print_length": {
+        "name": "Lunghezza ultima stampa"
+      },
+      "last_print_weight": {
+        "name": "Peso ultima stampa"
+      },
+      "remaining_length": {
+        "name": "Lunghezza rimanente"
+      },
+      "remaining_percent": {
+        "name": "Rimanente"
+      },
+      "remaining_weight": {
+        "name": "Peso rimanente"
+      },
+      "used_length": {
+        "name": "Lunghezza usata"
+      }
+    }
+  },
+  "services": {
+    "add_usage": {
+      "name": "Aggiungi consumo",
+      "description": "Scala da una bobina il filamento usato fuori dalle stampe tracciate.",
+      "fields": {
+        "device_id": {
+          "name": "Bobina",
+          "description": "La bobina da modificare."
+        },
+        "length": {
+          "name": "Lunghezza",
+          "description": "Metri di filamento. Indica la lunghezza oppure il peso."
+        },
+        "weight": {
+          "name": "Peso",
+          "description": "Grammi di filamento. Indica la lunghezza oppure il peso."
+        }
+      }
+    },
+    "set_remaining": {
+      "name": "Imposta rimanente",
+      "description": "Imposta quanto filamento resta su una bobina.",
+      "fields": {
+        "device_id": {
+          "name": "Bobina",
+          "description": "La bobina da modificare."
+        },
+        "length": {
+          "name": "Lunghezza",
+          "description": "Metri di filamento. Indica la lunghezza oppure il peso."
+        },
+        "weight": {
+          "name": "Peso",
+          "description": "Grammi di filamento. Indica la lunghezza oppure il peso."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_spool": {
+      "message": "Il dispositivo scelto non è una bobina attiva di Filament Tracker."
+    }
+  }
+}

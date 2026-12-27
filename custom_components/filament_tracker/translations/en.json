@@ -1,0 +1,221 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a printer",
+        "description": "Any sensor with a unit of length works (mm, cm, m).",
+        "data": {
+          "length_sensor": "Used length sensor"
+        },
+        "data_description": {
+          "length_sensor": "The sensor of your printer that shows how much filament was used."
+        }
+      },
+      "printer": {
+        "title": "Printer",
+        "data": {
+          "name": "Name",
+          "counter_type": "Counter type",
+          "status_sensor": "Print status sensor (optional)"
+        },
+        "data_description": {
+          "counter_type": "Does the sensor go back to zero at every print, or does it add up forever?",
+          "status_sensor": "Used to know when a print ends."
+        }
+      }
+    },
+    "error": {
+      "not_a_length": "This entity has no unit of length. If the printer is off, turn it on and try again."
+    },
+    "abort": {
+      "already_configured": "This sensor is already tracked."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Printer",
+        "data": {
+          "length_sensor": "Used length sensor",
+          "counter_type": "Counter type",
+          "status_sensor": "Print status sensor (optional)"
+        },
+        "data_description": {
+          "length_sensor": "The sensor of your printer that shows how much filament was used.",
+          "counter_type": "Does the sensor go back to zero at every print, or does it add up forever?",
+          "status_sensor": "Used to know when a print ends."
+        }
+      }
+    },
+    "error": {
+      "not_a_length": "This entity has no unit of length. If the printer is off, turn it on and try again."
+    },
+    "abort": {
+      "already_configured": "This sensor is already tracked."
+    }
+  },
+  "config_subentries": {
+    "spool": {
+      "initiate_flow": {
+        "user": "Add spool",
+        "reconfigure": "Edit spool"
+      },
+      "entry_type": "Spool",
+      "step": {
+        "user": {
+          "title": "Add spool",
+          "data": {
+            "name": "Name",
+            "material": "Material",
+            "color": "Color",
+            "amount": "Quantity when full",
+            "amount_unit": "Quantity unit",
+            "remaining": "Quantity left now",
+            "threshold": "Low filament threshold",
+            "threshold_unit": "Threshold unit",
+            "diameter": "Diameter",
+            "density": "Density"
+          },
+          "data_description": {
+            "amount": "Filament only, without the weight of the empty spool.",
+            "remaining": "Only for a spool already in use, in the same unit as above. Leave empty if it is new.",
+            "density": "Leave empty for the usual value of the material."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit spool",
+          "description": "The filament used so far is kept.",
+          "data": {
+            "name": "Name",
+            "material": "Material",
+            "color": "Color",
+            "amount": "Quantity when full",
+            "amount_unit": "Quantity unit",
+            "threshold": "Low filament threshold",
+            "threshold_unit": "Threshold unit",
+            "diameter": "Diameter",
+            "density": "Density"
+          },
+          "data_description": {
+            "amount": "Filament only, without the weight of the empty spool.",
+            "density": "Leave empty for the usual value of the material."
+          }
+        }
+      },
+      "error": {
+        "name_not_available": "Empty name, or already used by another spool.",
+        "must_be_positive": "Must be greater than zero.",
+        "more_than_full": "Cannot be more than the full quantity."
+      },
+      "abort": {
+        "reconfigure_successful": "Spool updated."
+      }
+    }
+  },
+  "selector": {
+    "counter_type": {
+      "options": {
+        "per_print": "Per print (goes back to zero)",
+        "cumulative": "Cumulative (always grows)"
+      }
+    },
+    "material": {
+      "options": {
+        "pla": "PLA",
+        "petg": "PETG",
+        "abs": "ABS",
+        "asa": "ASA",
+        "tpu": "TPU",
+        "other": "Other"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "low_filament": {
+        "name": "Low filament"
+      }
+    },
+    "button": {
+      "new_spool": {
+        "name": "New spool"
+      }
+    },
+    "number": {
+      "set_remaining": {
+        "name": "Correct remaining weight"
+      }
+    },
+    "select": {
+      "loaded_spool": {
+        "name": "Loaded spool",
+        "state": {
+          "none": "None"
+        }
+      }
+    },
+    "sensor": {
+      "last_print_length": {
+        "name": "Last print length"
+      },
+      "last_print_weight": {
+        "name": "Last print weight"
+      },
+      "remaining_length": {
+        "name": "Remaining length"
+      },
+      "remaining_percent": {
+        "name": "Remaining"
+      },
+      "remaining_weight": {
+        "name": "Remaining weight"
+      },
+      "used_length": {
+        "name": "Used length"
+      }
+    }
+  },
+  "services": {
+    "add_usage": {
+      "name": "Add usage",
+      "description": "Subtracts filament used outside of tracked prints from a spool.",
+      "fields": {
+        "device_id": {
+          "name": "Spool",
+          "description": "The spool to change."
+        },
+        "length": {
+          "name": "Length",
+          "description": "Meters of filament. Use either length or weight."
+        },
+        "weight": {
+          "name": "Weight",
+          "description": "Grams of filament. Use either length or weight."
+        }
+      }
+    },
+    "set_remaining": {
+      "name": "Set remaining",
+      "description": "Sets how much filament is left on a spool.",
+      "fields": {
+        "device_id": {
+          "name": "Spool",
+          "description": "The spool to change."
+        },
+        "length": {
+          "name": "Length",
+          "description": "Meters of filament. Use either length or weight."
+        },
+        "weight": {
+          "name": "Weight",
+          "description": "Grams of filament. Use either length or weight."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_spool": {
+      "message": "The chosen device is not an active Filament Tracker spool."
+    }
+  }
+}

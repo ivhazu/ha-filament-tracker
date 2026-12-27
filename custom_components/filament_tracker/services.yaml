@@ -1,0 +1,27 @@
+add_usage:
+  fields: &fields
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: filament_tracker
+          entity:
+            domain: button
+    length:
+      selector:
+        number:
+          min: 0
+          max: 5000
+          step: any
+          mode: box
+          unit_of_measurement: m
+    weight:
+      selector:
+        number:
+          min: 0
+          max: 20000
+          step: any
+          mode: box
+          unit_of_measurement: g
+set_remaining:
+  fields: *fields

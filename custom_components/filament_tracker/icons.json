@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "low_filament": {
+        "default": "mdi:printer-3d-nozzle",
+        "state": { "on": "mdi:printer-3d-nozzle-alert" }
+      }
+    },
+    "button": { "new_spool": { "default": "mdi:autorenew" } },
+    "number": { "set_remaining": { "default": "mdi:scale" } },
+    "select": { "loaded_spool": { "default": "mdi:movie-roll" } },
+    "sensor": {
+      "last_print_length": { "default": "mdi:printer-3d-nozzle" },
+      "last_print_weight": { "default": "mdi:printer-3d-nozzle" },
+      "remaining_length": { "default": "mdi:tape-measure" },
+      "remaining_percent": { "default": "mdi:percent" },
+      "remaining_weight": { "default": "mdi:weight-gram" },
+      "used_length": { "default": "mdi:counter" }
+    }
+  },
+  "services": {
+    "add_usage": { "service": "mdi:minus-circle-outline" },
+    "set_remaining": { "service": "mdi:scale" }
+  }
+}

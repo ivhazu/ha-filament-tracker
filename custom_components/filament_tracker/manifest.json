@@ -1,0 +1,13 @@
+{
+  "domain": "filament_tracker",
+  "name": "Filament Tracker",
+  "categories": ["computers_network.printers"],
+  "codeowners": ["@ivhazu"],
+  "config_flow": true,
+  "documentation": "https://github.com/ivhazu/ha-filament-tracker",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/ivhazu/ha-filament-tracker/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
