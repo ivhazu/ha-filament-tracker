@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=ivhazu&repository=ha-filament-tracker&category=integration"><img alt="HACS" src="https://img.shields.io/badge/HACS-Add%20repository-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=ivhazu&repository=ha-filament-tracker&category=integration"><img alt="Add to Marketplace" src="https://img.shields.io/badge/Add%20to-Marketplace-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white"></a>
 </p>
 
 <p align="center"><a href="README_IT.md">🇮🇹 Leggi in italiano</a></p>
@@ -29,11 +29,13 @@ The print status sensor is optional: it tells when a print ends.
 
 ### Installation
 
-1. HACS → ⋮ → *Custom repositories* → `https://github.com/ivhazu/ha-filament-tracker`, type *Integration*.
-2. Download **Filament Tracker** and restart Home Assistant.
+1. Click **Add to Marketplace** above, or open **Settings → Marketplace**, use **Add from link** and paste `https://github.com/ivhazu/ha-filament-tracker` (category **Integration**).
+2. Download **Filament Tracker** and restart Home Assistant if it asks you to.
 3. *Settings → Devices & services → Add integration → Filament Tracker*, with the printer on.
 4. On the integration page, *Add spool* for each spool. For one already in use, fill in the quantity left now.
 5. Choose the **Loaded spool** of the printer. Without one, usage is not subtracted from any spool.
+
+Requirements: Home Assistant **2025.11** or later. On versions before 2026.11, use HACS the same way (custom repository).
 
 ### Entities
 
@@ -100,7 +102,7 @@ actions:
         ({{ trigger.event.data.remaining_m }} m) left.
 ```
 
-The sensor of the printer can write hundreds of rows per print to the database. Filament Tracker does not need its history, so you can exclude it:
+The sensor of the printer can write hundreds of rows per print to the database. Filament Tracker does not need its history, so you can exclude it (restart Home Assistant afterwards):
 
 ```yaml
 recorder:

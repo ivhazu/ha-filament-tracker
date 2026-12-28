@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=ivhazu&repository=ha-filament-tracker&category=integration"><img alt="HACS" src="https://img.shields.io/badge/HACS-Aggiungi%20repository-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=ivhazu&repository=ha-filament-tracker&category=integration"><img alt="Add to Marketplace" src="https://img.shields.io/badge/Add%20to-Marketplace-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white"></a>
 </p>
 
 <p align="center"><a href="README.md">🇬🇧 Read in English</a></p>
@@ -29,11 +29,13 @@ Il sensore di stato della stampa è opzionale: indica quando una stampa finisce.
 
 ### Installazione
 
-1. HACS → ⋮ → *Archivi digitali personalizzati* → `https://github.com/ivhazu/ha-filament-tracker`, tipo *Integrazione*.
-2. Scarica **Filament Tracker** e riavvia Home Assistant.
+1. Premi **Add to Marketplace** qui sopra, oppure apri **Impostazioni → Marketplace**, usa **Aggiungi da link** e incolla `https://github.com/ivhazu/ha-filament-tracker` (categoria **Integrazione**).
+2. Scarica **Filament Tracker** e, se te lo chiede, riavvia Home Assistant.
 3. *Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Filament Tracker*, con la stampante accesa.
 4. Nella pagina dell'integrazione, *Aggiungi bobina* per ogni bobina. Se è già iniziata, indica la quantità rimasta ora.
 5. Scegli la **Bobina caricata** della stampante. Se non ne scegli una, il consumo non viene scalato da nessuna bobina.
+
+Requisiti: Home Assistant **2025.11** o successivo. Sulle versioni precedenti alla 2026.11 si usa HACS allo stesso modo (repository personalizzato).
 
 ### Entità
 
@@ -100,7 +102,7 @@ actions:
         ({{ trigger.event.data.remaining_m }} m) rimasti.
 ```
 
-Il sensore della stampante può scrivere centinaia di righe nel database a ogni stampa. A Filament Tracker lo storico non serve, quindi puoi escluderlo:
+Il sensore della stampante può scrivere centinaia di righe nel database a ogni stampa. A Filament Tracker lo storico non serve, quindi puoi escluderlo (poi riavvia Home Assistant):
 
 ```yaml
 recorder:
