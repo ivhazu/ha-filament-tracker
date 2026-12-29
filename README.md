@@ -1,4 +1,9 @@
-<h1 align="center">Filament Tracker</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.png">
+    <img src="images/logo.png" alt="Filament Tracker" width="420">
+  </picture>
+</p>
 
 <p align="center"><i>Filament usage of your 3D printer, spool by spool, inside Home Assistant</i></p>
 

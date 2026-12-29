@@ -1,4 +1,9 @@
-<h1 align="center">Filament Tracker</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.png">
+    <img src="images/logo.png" alt="Filament Tracker" width="420">
+  </picture>
+</p>
 
 <p align="center"><i>Il consumo di filamento della tua stampante 3D, bobina per bobina, dentro Home Assistant</i></p>
 
